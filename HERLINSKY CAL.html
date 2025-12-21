@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HERILINSKY ULTIMATE CALCULATOR</title>
+<style>
+*{box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{margin:0;min-height:100vh;display:flex;justify-content:center;align-items:center;background:linear-gradient(135deg,#000428,#004e92)}
+.calculator{width:460px;max-height:95vh;overflow-y:auto;background:#0b0b0b;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.8);padding:16px;color:#fff}
+.title{text-align:center;color:#00ffff;font-weight:700;letter-spacing:2px;margin-bottom:8px}
+.display{background:#000;color:#00ff88;font-size:2.2rem;padding:14px;border-radius:14px;text-align:right;overflow-x:auto}
+.buttons{margin-top:10px;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+button{padding:10px;border:none;border-radius:12px;font-size:.9rem;cursor:pointer;background:#222;color:#fff}
+button:hover{background:#333}
+.op{background:#ff9500}
+.eq{background:#34c759;grid-column:span 2}
+.clr{background:#ff3b30}
+.func{background:#444}
+.solver{margin-top:10px;background:#111;padding:8px;border-radius:12px;font-size:.8rem}
+.solver input{width:30%;margin:2px;padding:4px;border-radius:6px;border:none}
+canvas{background:#000;border-radius:10px;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="calculator">
+<div class="title">HERILINSKY ULTIMATE CALCULATOR</div>
+<div id="display" class="display">0</div>
+
+<div class="buttons">
+<button class="clr" onclick="clearDisplay()">C</button>
+<button onclick="backspace()">⌫</button>
+<button onclick="append('(')">(</button>
+<button onclick="append(')')">)</button>
+<button onclick="append('%')">%</button>
+<button class="op" onclick="append('/')">÷</button>
+
+<button class="func" onclick="append('sin(')">sin</button>
+<button class="func" onclick="append('cos(')">cos</button>
+<button class="func" onclick="append('tan(')">tan</button>
+<button class="func" onclick="append('asin(')">sin⁻¹</button>
+<button class="func" onclick="append('acos(')">cos⁻¹</button>
+<button class="func" onclick="append('atan(')">tan⁻¹</button>
+
+<button onclick="append('7')">7</button>
+<button onclick="append('8')">8</button>
+<button onclick="append('9')">9</button>
+<button onclick="append('Math.sqrt(')">√</button>
+<button class="op" onclick="append('*')">×</button>
+<button class="op" onclick="append('-')">−</button>
+
+<button onclick="append('4')">4</button>
+<button onclick="append('5')">5</button>
+<button onclick="append('6')">6</button>
+<button onclick="append('Math.log10(')">log</button>
+<button onclick="append('Math.log(')">ln</button>
+<button class="op" onclick="append('+')">+</button>
+
+<button onclick="append('1')">1</button>
+<button onclick="append('2')">2</button>
+<button onclick="append('3')">3</button>
+<button onclick="append('Math.PI')">π</button>
+<button onclick="append('Math.E')">e</button>
+<button class="eq" onclick="calculate()">=</button>
+
+<button onclick="append('0')">0</button>
+<button onclick="append('.')">.</button>
+</div>
+
+<div class="solver">
+<b>Quadratic Solver (ax²+bx+c=0)</b><br>
+<input id="qa" placeholder="a">
+<input id="qb" placeholder="b">
+<input id="qc" placeholder="c">
+<button onclick="solveQuadratic()">Solve</button>
+</div>
+
+<div class="solver">
+<b>Programmer Conversion</b><br>
+<input id="conv" placeholder="Number">
+<button onclick="toBinary()">Bin</button>
+<button onclick="toDecimal()">Dec</button>
+<button onclick="toHex()">Hex</button>
+<button onclick="toOct()">Oct</button>
+</div>
+
+<div class="solver">
+<b>Statistics (Mean, Median, Mode)</b><br>
+<input id="stats" placeholder="2,4,6,8">
+<button onclick="statsCalc()">Calculate</button>
+</div>
+
+<div class="solver">
+<b>Physics: Motion</b><br>
+<input id="u" placeholder="u">
+<input id="a" placeholder="a">
+<input id="t" placeholder="t">
+<button onclick="motion()">Solve</button>
+</div>
+
+<div class="solver">
+<b>Graph Plotter y = f(x)</b><br>
+<input id="expr" placeholder="x*x">
+<button onclick="plot()">Plot</button>
+<canvas id="graph" width="380" height="200"></canvas>
+</div>
+</div>
+
+<script>
+const d=document.getElementById('display');
+
+function append(v){if(d.innerText==='0')d.innerText='';d.innerText+=v}
+function clearDisplay(){d.innerText='0'}
+function backspace(){d.innerText=d.innerText.slice(0,-1)||'0'}
+
+function calculate(){try{
+ let e=d.innerText.replace(/sin\(/g,'Math.sin(')
+ .replace(/cos\(/g,'Math.cos(')
+ .replace(/tan\(/g,'Math.tan(')
+ .replace(/asin\(/g,'Math.asin(')
+ .replace(/acos\(/g,'Math.acos(')
+ .replace(/atan\(/g,'Math.atan(')
+ .replace(/÷/g,'/')
+ .replace(/×/g,'*');
+ d.innerText=eval(e);
+}catch{d.innerText='Error'}}
+
+function solveQuadratic(){
+ let a=+qa.value,b=+qb.value,c=+qc.value;
+ if(a===0)return alert('a ≠ 0');
+ let D=b*b-4*a*c;
+ if(D<0)return alert('No real roots');
+ let x1=(-b+Math.sqrt(D))/(2*a);
+ let x2=(-b-Math.sqrt(D))/(2*a);
+ alert(`x₁=${x1}, x₂=${x2}`);
+}
+
+function toBinary(){alert(parseInt(conv.value).toString(2))}
+function toDecimal(){alert(parseInt(conv.value,2))}
+function toHex(){alert(parseInt(conv.value).toString(16))}
+function toOct(){alert(parseInt(conv.value).toString(8))}
+
+function statsCalc(){
+ let a=stats.value.split(',').map(Number);
+ let mean=a.reduce((x,y)=>x+y,0)/a.length;
+ let s=[...a].sort((x,y)=>x-y);
+ let med=s.length%2?s[Math.floor(s.length/2)]:(s[s.length/2-1]+s[s.length/2])/2;
+ let m={};a.forEach(v=>m[v]=(m[v]||0)+1);
+ let mode=Object.keys(m).reduce((x,y)=>m[x]>m[y]?x:y);
+ alert(`Mean:${mean}\nMedian:${med}\nMode:${mode}`);
+}
+
+function motion(){
+ let v=+u.value + +a.value* +t.value;
+ let s=+u.value* +t.value + 0.5* +a.value* +t.value**2;
+ alert(`v=${v}, s=${s}`);
+}
+
+function plot(){
+ let c=graph.getContext('2d');c.clearRect(0,0,380,200);
+ c.beginPath();c.strokeStyle='#00ff88';
+ for(let i=0;i<380;i++){
+  let x=(i-190)/20;
+  let y=eval(expr.value.replace(/x/g,x));
+  let py=100-y*20;
+  if(i===0)c.moveTo(i,py);else c.lineTo(i,py);
+ }
+ c.stroke();
+}
+</script>
+</body>
+</html>
